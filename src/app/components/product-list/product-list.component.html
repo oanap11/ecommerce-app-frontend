@@ -1,61 +1,61 @@
 <div class="main-content">
-    <div class="section-content section-content-p30">
-        <div class="container-fluid">
+  <div class="section-content section-content-p30">
+    <div class="container-fluid">
+      <div class="row">
+        <!-- loop over the collection of products -->
+        @for (product of products; track product) {
+          <div class="col-md-3">
+            <div class="product-box">
+              <a routerLink="/products/{{ product.id }}">
+                <img src="{{ product.imageUrl }}" class="img-responsive">
+              </a>
+              <a routerLink="/products/{{ product.id }}">
+                <h1>{{ product.name }}</h1>
+              </a>
+              <div class="price">{{ product.unitPrice | currency:'USD' }}</div>
+              <button (click)="addToCart(product)" class="btn btn-primary btn-sm">Add to cart</button>
+            </div>
+          </div>
+        }
+
+        @if (products?.length == 0) {
+          <div class="alert alert-warning col-md-12" role="alert">
+            No products found.
+          </div>
+        }
+      </div>
+
+      <div class="footer-pagination">
+        <div class="row">
+          <div class="col-md-6">
+
+          </div>
+          <div class="col-md-6">
             <div class="row">
-                <!-- loop over the collection of products -->
-                <div *ngFor="let product of products" class="col-md-3">
+              <div class="col-md-9" style="padding-left: 30%">
+                <ngb-pagination [(page)]="pageNumber"
+                  [pageSize]="pageSize"
+                  [collectionSize]="totalElements"
+                  [boundaryLinks]="true"
+                  (pageChange)="listProducts()">
 
-                    <div class="product-box">
-                        <a routerLink="/products/{{ product.id }}">
-                            <img src="{{ product.imageUrl }}" class="img-responsive">
-                        </a>
+                </ngb-pagination>
+              </div>
 
-                        <a routerLink="/products/{{ product.id }}">
-                            <h1>{{ product.name }}</h1>
-                        </a>
-                        
-                        <div class="price">{{ product.unitPrice | currency:'USD' }}</div>
-                        <button (click)="addToCart(product)" class="btn btn-primary btn-sm">Add to cart</button>
-                    </div>
+              <div class="col-md-3 mt-2" >
+                <span class="mr-2">Page Size</span>
 
-                </div>
+                <select #pageSelect (change)="updatePageSize(pageSelect.value)">
+                  <option selected="true">10</option>
+                  <option>20</option>
+                  <option>50</option>
+                </select>
 
-                <div *ngIf="products?.length == 0" class="alert alert-warning col-md-12" role="alert">
-                    No products found.
-                </div>
+              </div>
             </div>
-
-            <div class="footer-pagination">
-                <div class="row">
-                    <div class="col-md-6">
-
-                    </div>
-                    <div class="col-md-6">
-                        <div class="row">
-                            <div class="col-md-9" style="padding-left: 30%">
-                                <ngb-pagination [(page)]="pageNumber"
-                                                [pageSize]="pageSize"
-                                                [collectionSize]="totalElements"
-                                                [boundaryLinks]="true"
-                                                (pageChange)="listProducts()">
-
-                                </ngb-pagination>
-                            </div>
-
-                            <div class="col-md-3 mt-2" >
-                                <span class="mr-2">Page Size</span>
-
-                                <select #pageSelect (change)="updatePageSize(pageSelect.value)">
-                                    <option selected="true">10</option>
-                                    <option>20</option>
-                                    <option>50</option>
-                                </select>
-
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
+          </div>
         </div>
+      </div>
     </div>
+  </div>
 </div>
