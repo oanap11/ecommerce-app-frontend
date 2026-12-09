@@ -13,9 +13,10 @@ import { Purchase } from '../../common/purchase/purchase';
 import { Address } from '../../common/address/address';
 
 @Component({
-  selector: 'app-checkout',
-  templateUrl: './checkout.component.html',
-  styleUrl: './checkout.component.css'
+    selector: 'app-checkout',
+    templateUrl: './checkout.component.html',
+    styleUrl: './checkout.component.css',
+    standalone: false
 })
 export class CheckoutComponent {
 

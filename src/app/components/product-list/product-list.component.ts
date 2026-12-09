@@ -6,9 +6,10 @@ import { CartItem } from '../../common/cart-item/cart-item';
 import { CartService } from '../../services/cart.service';
 
 @Component({
-  selector: 'app-product-list',
-  templateUrl: './product-list.component.html',
-  styleUrl: './product-list.component.css',
+    selector: 'app-product-list',
+    templateUrl: './product-list.component.html',
+    styleUrl: './product-list.component.css',
+    standalone: false
 })
 export class ProductListComponent {
 

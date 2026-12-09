@@ -5,9 +5,10 @@ import OktaSignIn from '@okta/okta-signin-widget';
 import appConfig from '../../config/app-config';
 
 @Component({
-  selector: 'app-login',
-  templateUrl: './login.component.html',
-  styleUrl: './login.component.css'
+    selector: 'app-login',
+    templateUrl: './login.component.html',
+    styleUrl: './login.component.css',
+    standalone: false
 })
 export class LoginComponent {
 
