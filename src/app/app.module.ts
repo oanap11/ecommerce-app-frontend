@@ -5,7 +5,7 @@ import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
 import { ProductListComponent } from './components/product-list/product-list.component';
-import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
+import { provideHttpClient, withInterceptorsFromDi, withXhr } from '@angular/common/http';
 import { ProductService } from './services/product.service';
 
 import { Routes, RouterModule } from '@angular/router';
@@ -59,5 +59,5 @@ const routes: Routes = [
         AppRoutingModule,
         NgbModule,
         ReactiveFormsModule,
-        OktaAuthModule], providers: [ProductService, { provide: OKTA_CONFIG, useValue: { oktaAuth } }, provideHttpClient(withInterceptorsFromDi())] })
+        OktaAuthModule], providers: [ProductService, { provide: OKTA_CONFIG, useValue: { oktaAuth } }, provideHttpClient(withXhr(), withInterceptorsFromDi())] })
 export class AppModule { }

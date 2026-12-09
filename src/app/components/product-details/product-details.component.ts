@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { Product } from '../../common/product/product';
 import { ProductService } from '../../services/product.service';
 import { ActivatedRoute } from '@angular/router';
@@ -9,6 +9,7 @@ import { CartItem } from '../../common/cart-item/cart-item';
     selector: 'app-product-details',
     templateUrl: './product-details.component.html',
     styleUrl: './product-details.component.css',
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class ProductDetailsComponent {
